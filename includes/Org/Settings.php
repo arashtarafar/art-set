@@ -2,16 +2,16 @@
 /**
  * Settings > Organisation screen.
  *
- * @package StudioKit
+ * @package ArtSet
  */
 
-namespace StudioKit\Org;
+namespace ArtSet\Org;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Settings {
 
-	private const PAGE = 'studio-kit-org';
+	private const PAGE = 'art-set-org';
 
 	public static function register_setting(): void {
 		register_setting(
@@ -36,7 +36,7 @@ final class Settings {
 				array(
 					'key'       => $key,
 					'field'     => $field,
-					'label_for' => 'studio-kit-org-' . $key,
+					'label_for' => 'art-set-org-' . $key,
 				)
 			);
 		}
@@ -44,8 +44,8 @@ final class Settings {
 
 	public static function add_page(): void {
 		add_options_page(
-			__( 'Organisation', 'studio-kit' ),
-			__( 'Organisation', 'studio-kit' ),
+			__( 'Organisation', 'art-set' ),
+			__( 'Organisation', 'art-set' ),
 			'manage_options',
 			self::PAGE,
 			array( self::class, 'render_page' )
@@ -73,7 +73,7 @@ final class Settings {
 		$field = $args['field'];
 		$value = get_option( Fields::OPTION, array() )[ $key ] ?? '';
 		printf(
-			'<input type="%1$s" id="studio-kit-org-%2$s" name="%3$s[%2$s]" value="%4$s" class="regular-text" />',
+			'<input type="%1$s" id="art-set-org-%2$s" name="%3$s[%2$s]" value="%4$s" class="regular-text" />',
 			esc_attr( 'email' === $field['type'] ? 'email' : 'text' ),
 			esc_attr( $key ),
 			esc_attr( Fields::OPTION ),
@@ -90,8 +90,8 @@ final class Settings {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Organisation', 'studio-kit' ); ?></h1>
-			<p><?php esc_html_e( 'Uppgifterna visas överallt där ett block är kopplat till Organisation. Tomma fält visar blockets egen text.', 'studio-kit' ); ?></p>
+			<h1><?php esc_html_e( 'Organisation', 'art-set' ); ?></h1>
+			<p><?php esc_html_e( 'Uppgifterna visas överallt där ett block är kopplat till Organisation. Tomma fält visar blockets egen text.', 'art-set' ); ?></p>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( self::PAGE );

@@ -1,5 +1,5 @@
 /**
- * Editor side of the `studio-kit/org` block bindings source.
+ * Editor side of the `art-set/org` block bindings source.
  * Plain script (no build step): uses the wp.* globals.
  */
 ( function ( wp, data ) {
@@ -37,4 +37,4 @@
 			} ) );
 		},
 	} );
-} )( window.wp, window.studioKitOrg );
+} )( window.wp, window.artSetOrg );

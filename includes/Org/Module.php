@@ -3,19 +3,19 @@
  * Organisation details: settings screen, block bindings source and editor data.
  *
  * Staff fill in Settings > Organisation once. Any paragraph, heading or button
- * bound to `studio-kit/org` shows the saved value, and falls back to the text
+ * bound to `art-set/org` shows the saved value, and falls back to the text
  * written in the block while a field is empty.
  *
- * @package StudioKit
+ * @package ArtSet
  */
 
-namespace StudioKit\Org;
+namespace ArtSet\Org;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Module {
 
-	public const SOURCE = 'studio-kit/org';
+	public const SOURCE = 'art-set/org';
 
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'register_source' ) );
@@ -28,7 +28,7 @@ final class Module {
 		register_block_bindings_source(
 			self::SOURCE,
 			array(
-				'label'              => __( 'Organisation', 'studio-kit' ),
+				'label'              => __( 'Organisation', 'art-set' ),
 				'get_value_callback' => array( self::class, 'value' ),
 			)
 		);
@@ -50,10 +50,10 @@ final class Module {
 	 * and the field picker lists the organisation fields.
 	 */
 	public static function editor_assets(): void {
-		$file = STUDIO_KIT_DIR . 'assets/editor/org-bindings.js';
+		$file = ART_SET_DIR . 'assets/editor/org-bindings.js';
 		wp_enqueue_script(
-			'studio-kit-org-bindings',
-			STUDIO_KIT_URL . 'assets/editor/org-bindings.js',
+			'art-set-org-bindings',
+			ART_SET_URL . 'assets/editor/org-bindings.js',
 			array( 'wp-blocks', 'wp-i18n' ),
 			(string) filemtime( $file ),
 			true
@@ -64,14 +64,14 @@ final class Module {
 			$fields[ $key ] = $field['label'];
 		}
 		wp_add_inline_script(
-			'studio-kit-org-bindings',
-			'window.studioKitOrg = ' . wp_json_encode(
+			'art-set-org-bindings',
+			'window.artSetOrg = ' . wp_json_encode(
 				array(
 					'source'      => self::SOURCE,
-					'label'       => __( 'Organisation', 'studio-kit' ),
+					'label'       => __( 'Organisation', 'art-set' ),
 					'fields'      => $fields,
 					'values'      => Fields::values(),
-					'settingsUrl' => admin_url( 'options-general.php?page=studio-kit-org' ),
+					'settingsUrl' => admin_url( 'options-general.php?page=art-set-org' ),
 				)
 			) . ';',
 			'before'

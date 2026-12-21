@@ -1,9 +1,9 @@
 # Custom blocks
 
-One folder per block, each with a `block.json` (`"name": "studio-kit/<name>"`, `"category": "studio-kit"`).
+One folder per block, each with a `block.json` (`"name": "art-set/<name>"`, `"category": "art-set"`).
 
 ```
-npx @wordpress/create-block@latest --no-plugin --namespace studio-kit --target-dir src/blocks/<name> <name>
+npx @wordpress/create-block@latest --no-plugin --namespace art-set --target-dir src/blocks/<name> <name>
 npm run build
 ```
 

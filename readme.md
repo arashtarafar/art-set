@@ -1,4 +1,4 @@
-# Studio Kit
+# The Art: Set
 
 A reusable WordPress plugin for client sites. Each site's look lives in its own block theme; this plugin carries behaviour that repeats from client to client.
 
@@ -6,16 +6,16 @@ Requires WordPress 7.0+ and PHP 8.1+. No Composer or build step is needed at run
 
 ## Modules
 
-Modules are listed in `includes/Plugin.php`. A site can switch any of them off with the `studio_kit_modules` filter.
+Modules are listed in `includes/Plugin.php`. A site can switch any of them off with the `art_set_modules` filter.
 
 ### Organisation (`includes/Org/`)
 
-**Settings > Organisation** stores the organisation's legal name, short name, organisation number, address, city, email, phone, bankgiro and Swish. Add or remove fields per client with the `studio_kit_org_fields` filter.
+**Settings > Organisation** stores the organisation's legal name, short name, organisation number, address, city, email, phone, bankgiro and Swish. Add or remove fields per client with the `art_set_org_fields` filter.
 
-Any paragraph, heading or button can show a field through the `studio-kit/org` block bindings source:
+Any paragraph, heading or button can show a field through the `art-set/org` block bindings source:
 
 ```html
-<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"studio-kit/org","args":{"key":"org_number"}}}}} -->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"art-set/org","args":{"key":"org_number"}}}}} -->
 <p>Organisationsnummer kompletteras</p>
 <!-- /wp:paragraph -->
 ```
@@ -38,4 +38,4 @@ Versioned custom tables. Add a migration class with a `VERSION` constant and an 
 
 ## Deploy
 
-Upload to `wp-content/plugins/studio-kit/` over SFTP (include `build/` once there are blocks), activate, then purge the page cache.
+Upload to `wp-content/plugins/art-set/` over SFTP (include `build/` once there are blocks), activate, then purge the page cache.

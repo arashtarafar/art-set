@@ -8,16 +8,16 @@
  * version is behind. Nothing is registered yet; the first one will be the
  * donations table for the Stripe block.
  *
- * @package StudioKit
+ * @package ArtSet
  */
 
-namespace StudioKit\Database;
+namespace ArtSet\Database;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Migrator {
 
-	public const OPTION = 'studio_kit_db_version';
+	public const OPTION = 'art_set_db_version';
 
 	/** @var array<int,class-string> Migration classes, oldest first. */
 	private const MIGRATIONS = array(
@@ -30,7 +30,7 @@ final class Migrator {
 
 	public static function migrate(): void {
 		/** @var array<int,class-string> $migrations */
-		$migrations = apply_filters( 'studio_kit_migrations', self::MIGRATIONS );
+		$migrations = apply_filters( 'art_set_migrations', self::MIGRATIONS );
 		if ( ! $migrations ) {
 			return;
 		}

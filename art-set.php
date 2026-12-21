@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Studio Kit
+ * Plugin Name:       The Art: Set
  * Description:       Reusable site toolkit: organisation details as block bindings, custom block loading and versioned database tables. Client-specific design lives in the theme.
  * Version:           0.1.0
  * Requires at least: 7.0
@@ -8,22 +8,22 @@
  * Author:            Arash Tarafar
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       studio-kit
+ * Text Domain:       art-set
  *
- * @package StudioKit
+ * @package ArtSet
  */
 
-namespace StudioKit;
+namespace ArtSet;
 
 defined( 'ABSPATH' ) || exit;
 
 const VERSION = '0.1.0';
 const FILE    = __FILE__;
-define( 'STUDIO_KIT_DIR', plugin_dir_path( __FILE__ ) );
-define( 'STUDIO_KIT_URL', plugin_dir_url( __FILE__ ) );
+define( 'ART_SET_DIR', plugin_dir_path( __FILE__ ) );
+define( 'ART_SET_URL', plugin_dir_url( __FILE__ ) );
 
 /*
- * Minimal PSR-4 autoloader: StudioKit\Foo\Bar => includes/Foo/Bar.php.
+ * Minimal PSR-4 autoloader: ArtSet\Foo\Bar => includes/Foo/Bar.php.
  * No Composer at runtime, so the plugin deploys as plain files over SFTP.
  */
 spl_autoload_register(
@@ -32,7 +32,7 @@ spl_autoload_register(
 			return;
 		}
 		$relative = str_replace( '\\', '/', substr( $class, strlen( __NAMESPACE__ ) + 1 ) );
-		$path     = STUDIO_KIT_DIR . 'includes/' . $relative . '.php';
+		$path     = ART_SET_DIR . 'includes/' . $relative . '.php';
 		if ( is_readable( $path ) ) {
 			require $path;
 		}
