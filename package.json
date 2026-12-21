@@ -1,0 +1,17 @@
+{
+	"name": "studio-kit",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Reusable WordPress site toolkit.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=src/blocks --blocks-manifest",
+		"start": "wp-scripts start --webpack-src-dir=src/blocks --blocks-manifest",
+		"lint:js": "wp-scripts lint-js assets src",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"files": [ "studio-kit.php", "uninstall.php", "includes", "assets", "build", "readme.md" ],
+	"devDependencies": {
+		"@wordpress/scripts": "^38.0.0"
+	}
+}
